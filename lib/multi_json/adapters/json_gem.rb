@@ -10,8 +10,6 @@ module MultiJSON
       # Exception raised when JSON parsing fails
       ParseError = ::JSON::ParserError
 
-      defaults :load, create_additions: false, quirks_mode: true
-
       PRETTY_STATE_PROTOTYPE = {
         indent: "  ",
         space: " ",
@@ -44,7 +42,7 @@ module MultiJSON
           raise ::JSON::ParserError, "Invalid UTF-8 byte sequence in JSON input" unless string.valid_encoding?
         end
 
-        ::JSON.parse(string, options)
+        ::JSON.parse(string, **options)
       end
 
       # Serialize a Ruby object to JSON
